@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قاعة الأفراح - حجز القاعات</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #d4a574;
+            --primary-dark: #b8935f;
+            --secondary: #2c1810;
+            --accent: #c9a96e;
+            --gold: #d4af37;
+            --light: #faf6f1;
+            --dark: #1a1a1a;
+            --text: #333;
+            --border: #e0d5c7;
+            --success: #2d8a4e;
+            --danger: #c0392b;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #faf6f1 0%, #f0e6d3 100%);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--secondary) 0%, #3d2317 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(212,165,116,0.1)" stroke-width="0.5"/></svg>');
+            background-size: 60px;
+            opacity: 0.3;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Section */
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            border: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .section-title .icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        /* Packages Grid */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .package-card {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .package-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .package-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .package-card.selected {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(212,165,116,0.05) 0%, rgba(201,169,110,0.05) 100%);
+        }
+
+        .package-card.selected::before {
+            transform: scaleX(1);
+        }
+
+        .package-card.selected .check-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .package-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .package-name {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .check-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s ease;
+        }
+
+        .package-seats {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .package-seats span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text);
+        }
+
+        .package-price {
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: var(--secondary);
+        }
+
+        .package-price span {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #666;
+        }
+
+        /* Extra Seats */
+        .extra-seats-section {
+            background: linear-gradient(135deg, rgba(212,165,116,0.1) 0%, rgba(201,169,110,0.1) 100%);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border: 1px dashed var(--primary);
+        }
+
+        .extra-seats-title {
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            border-radius: 10px;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        .quantity-btn:active {
+            transform: scale(0.95);
+        }
+
+        .quantity-input {
+            width: 80px;
+            text-align: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 0.5rem;
+            font-family: inherit;
+        }
+
+        .extra-price-display {
+            font-size: 1.1rem;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .extra-price-display .price {
+            color: var(--primary);
+            font-weight: 900;
+            font-size: 1.25rem;
+        }
+
+        /* Food & Drinks */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .item-category {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 2px solid var(--border);
+        }
+
+        .category-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .item-row:last-child {
+            border-bottom: none;
+        }
+
+        .item-info h4 {
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .item-info .item-price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .item-qty-btn {
+            width: 32px;
+            height: 32px;
+            border: 2px solid var(--border);
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .item-qty-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .item-qty-input {
+            width: 50px;
+            text-align: center;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 0.25rem;
+            font-family: inherit;
+            font-weight: 700;
+        }
+
+        /* Calendar */
+        .calendar-container {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 2px solid var(--border);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .calendar-nav button {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--border);
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .calendar-nav button:hover {
+            border-color: var(--primary);
+            background: var(--light);
+        }
+
+        .current-month {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+        }
+
+        .day-header {
+            text-align: center;
+            font-weight: 700;
+            color: var(--primary);
+            padding: 0.75rem 0;
+            font-size: 0.9rem;
+        }
+
+        .day-cell {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            font-weight: 600;
+            border: 2px solid transparent;
+        }
+
+        .day-cell:hover:not(.disabled):not(.booked) {
+            background: var(--light);
+            border-color: var(--primary);
+        }
+
+        .day-cell.selected {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            box-shadow: 0 4px 15px rgba(212,165,116,0.4);
+        }
+
+        .day-cell.booked {
+            background: #fee;
+            color: var(--danger);
+            cursor: not-allowed;
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+
+        .day-cell.disabled {
+            color: #ccc;
+            cursor: default;
+        }
+
+        .day-cell.today {
+            border-color: var(--primary);
+        }
+
+        .booking-indicator {
+            position: absolute;
+            bottom: 4px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--danger);
+        }
+
+        .legend {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .legend-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+            border: 2px solid var(--border);
+        }
+
+        .legend-dot.available { background: white; }
+        .legend-dot.selected { background: var(--primary); }
+        .legend-dot.booked { background: #fee; border-color: var(--danger); }
+
+        /* Summary */
+        .summary-section {
+            background: linear-gradient(135deg, var(--secondary) 0%, #3d2317 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 2rem;
+            position: static;
+            bottom: 2rem;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        .summary-title {
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .summary-row.total {
+            font-size: 1.25rem;
+            font-weight: 900;
+            border-top: 2px solid var(--primary);
+            margin-top: 0.5rem;
+            padding-top: 1rem;
+            color: var(--gold);
+        }
+
+        .summary-label {
+            opacity: 0.9;
+        }
+
+        .summary-value {
+            font-weight: 700;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 1.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            box-shadow: 0 8px 25px rgba(212,165,116,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(212,165,116,0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .modal h2 {
+            font-size: 1.75rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .modal p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .booking-details {
+            background: var(--light);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            text-align: right;
+        }
+
+        .booking-details h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .booking-detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+
+        .booking-detail-row:last-child {
+            border-bottom: none;
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 2px solid var(--border);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--secondary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 700;
+            z-index: 2000;
+            opacity: 0;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            background: var(--success);
+        }
+
+        .toast.error {
+            background: var(--danger);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.75rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .section {
+                padding: 1.25rem;
+            }
+
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-group {
+                grid-template-columns: 1fr;
+            }
+
+            .calendar-grid {
+                gap: 0.25rem;
+            }
+
+            .day-cell {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .section:nth-child(2) { animation-delay: 0.1s; }
+        .section:nth-child(3) { animation-delay: 0.2s; }
+        .section:nth-child(4) { animation-delay: 0.3s; }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <header class="header">
+        <h1>✨ قاعة الأفراح الملكية ✨</h1>
+        <p>احجز قاعتك بكل سهولة واختار الباقة المناسبة لك</p>
+    </header>
+
+    <div class="container">
+        <!-- Packages Section -->
+        <section class="section">
+            <div class="section-title">
+                <div class="icon">🎊</div>
+                <span>اختر الباقة المناسبة</span>
+            </div>
+
+            <div class="packages-grid">
+                <div class="package-card" data-package="basic" data-seats="100" data-price="3000" onclick="selectPackage(this)">
+                    <div class="package-header">
+                        <div class="package-name">الباقة الأساسية</div>
+                        <div class="check-icon">✓</div>
+                    </div>
+                    <div class="package-seats">100 <span>مقعد</span></div>
+                    <div class="package-price">3,000 <span>دولار</span></div>
+                </div>
+
+                <div class="package-card" data-package="standard" data-seats="200" data-price="6000" onclick="selectPackage(this)">
+                    <div class="package-header">
+                        <div class="package-name">الباقة المتوسطة</div>
+                        <div class="check-icon">✓</div>
+                    </div>
+                    <div class="package-seats">200 <span>مقعد</span></div>
+                    <div class="package-price">6,000 <span>دولار</span></div>
+                </div>
+
+                <div class="package-card" data-package="premium" data-seats="300" data-price="8000" onclick="selectPackage(this)">
+                    <div class="package-header">
+                        <div class="package-name">الباقة المميزة</div>
+                        <div class="check-icon">✓</div>
+                    </div>
+                    <div class="package-seats">300 <span>مقعد</span></div>
+                    <div class="package-price">8,000 <span>دولار</span></div>
+                </div>
+            </div>
+
+            <div class="extra-seats-section">
+                <div class="extra-seats-title">
+                    ➕ إضافة مقاعد إضافية
+                    <small style="color: #666; font-weight: 400;">(30$ للمقعد الواحد)</small>
+                </div>
+                <div class="quantity-control">
+                    <button class="quantity-btn" onclick="changeExtraSeats(-1)">−</button>
+                    <input type="number" class="quantity-input" id="extraSeats" value="0" min="0" onchange="updateExtraSeats()">
+                    <button class="quantity-btn" onclick="changeExtraSeats(1)">+</button>
+                </div>
+                <div class="extra-price-display">
+                    سعر المقاعد الإضافية: <span class="price" id="extraSeatsPrice">0</span> $
+                </div>
+            </div>
+        </section>
+
+        <!-- Food & Drinks Section -->
+        <section class="section">
+            <div class="section-title">
+                <div class="icon">🍽️</div>
+                <span>المأكولات والمشروبات</span>
+            </div>
+
+            <div class="items-grid">
+                <div class="item-category">
+                    <div class="category-title">🍰 المأكولات</div>
+
+                    <div class="item-row">
+                        <div class="item-info">
+                            <h4>جاتوه</h4>
+                            <div class="item-price">20$ للقطعة</div>
+                        </div>
+                        <div class="item-quantity">
+                            <button class="item-qty-btn" onclick="changeItemQty('cake', -1)">−</button>
+                            <input type="number" class="item-qty-input" id="cakeQty" value="0" min="0" onchange="updateItemTotal('cake', 20)">
+                            <button class="item-qty-btn" onclick="changeItemQty('cake', 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="item-row">
+                        <div class="item-info">
+                            <h4>فراخ</h4>
+                            <div class="item-price">120$ للقطعة</div>
+                        </div>
+                        <div class="item-quantity">
+                            <button class="item-qty-btn" onclick="changeItemQty('chicken', -1)">−</button>
+                            <input type="number" class="item-qty-input" id="chickenQty" value="0" min="0" onchange="updateItemTotal('chicken', 120)">
+                            <button class="item-qty-btn" onclick="changeItemQty('chicken', 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1rem; padding-top: 1rem; border-top: 2px solid var(--border); text-align: center; font-weight: 700; color: var(--secondary);">
+                        الإجمالي: <span style="color: var(--primary);" id="foodTotal">0</span> $
+                    </div>
+                </div>
+
+                <div class="item-category">
+                    <div class="category-title">🥤 المشروبات</div>
+
+                    <div class="item-row">
+                        <div class="item-info">
+                            <h4>بيبسي</h4>
+                            <div class="item-price">25$ للعبوة</div>
+                        </div>
+                        <div class="item-quantity">
+                            <button class="item-qty-btn" onclick="changeItemQty('pepsi', -1)">−</button>
+                            <input type="number" class="item-qty-input" id="pepsiQty" value="0" min="0" onchange="updateItemTotal('pepsi', 25)">
+                            <button class="item-qty-btn" onclick="changeItemQty('pepsi', 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="item-row">
+                        <div class="item-info">
+                            <h4>فانتا</h4>
+                            <div class="item-price">25$ للعبوة</div>
+                        </div>
+                        <div class="item-quantity">
+                            <button class="item-qty-btn" onclick="changeItemQty('fanta', -1)">−</button>
+                            <input type="number" class="item-qty-input" id="fantaQty" value="0" min="0" onchange="updateItemTotal('fanta', 25)">
+                            <button class="item-qty-btn" onclick="changeItemQty('fanta', 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="item-row">
+                        <div class="item-info">
+                            <h4>ماكس</h4>
+                            <div class="item-price">25$ للعبوة</div>
+                        </div>
+                        <div class="item-quantity">
+                            <button class="item-qty-btn" onclick="changeItemQty('max', -1)">−</button>
+                            <input type="number" class="item-qty-input" id="maxQty" value="0" min="0" onchange="updateItemTotal('max', 25)">
+                            <button class="item-qty-btn" onclick="changeItemQty('max', 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1rem; padding-top: 1rem; border-top: 2px solid var(--border); text-align: center; font-weight: 700; color: var(--secondary);">
+                        الإجمالي: <span style="color: var(--primary);" id="drinksTotal">0</span> $
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calendar Section -->
+        <section class="section">
+            <div class="section-title">
+                <div class="icon">📅</div>
+                <span>اختر تاريخ الحجز</span>
+            </div>
+
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <div class="calendar-nav">
+                        <button onclick="changeMonth(-1)">‹</button>
+                        <button onclick="changeMonth(1)">›</button>
+                    </div>
+                    <div class="current-month" id="currentMonth"></div>
+                    <div style="width: 90px;"></div>
+                </div>
+
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Generated by JS -->
+                </div>
+
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-dot available"></div>
+                        <span>متاح</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot selected"></div>
+                        <span>المختار</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot booked"></div>
+                        <span>محجوز</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary Section -->
+        <section class="summary-section">
+            <div class="summary-title">💰 ملخص الحجز</div>
+
+            <div class="summary-row">
+                <span class="summary-label">الباقة المختارة</span>
+                <span class="summary-value" id="summaryPackage">لم يتم الاختيار</span>
+            </div>
+
+            <div class="summary-row">
+                <span class="summary-label">عدد المقاعد الإضافية</span>
+                <span class="summary-value"><span id="summaryExtraSeats">0</span> مقعد</span>
+            </div>
+
+            <div class="summary-row">
+                <span class="summary-label">المأكولات</span>
+                <span class="summary-value"><span id="summaryFood">0</span> $</span>
+            </div>
+
+            <div class="summary-row">
+                <span class="summary-label">المشروبات</span>
+                <span class="summary-value"><span id="summaryDrinks">0</span> $</span>
+            </div>
+
+            <div class="summary-row">
+                <span class="summary-label">تاريخ الحجز</span>
+                <span class="summary-value" id="summaryDate">لم يتم الاختيار</span>
+            </div>
+
+            <div class="summary-row total">
+                <span>الإجمالي الكلي</span>
+                <span><span id="summaryTotal">0</span> $</span>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="resetForm()">🔄 إعادة تعيين</button>
+                <button class="btn btn-primary" onclick="confirmBooking()">✅ تأكيد الحجز</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <div class="modal-icon" id="modalIcon">✓</div>
+            <h2 id="modalTitle">تم الحجز بنجاح!</h2>
+            <p id="modalMessage">تم حفظ حجزك في قاعدة البيانات</p>
+            <div class="booking-details" id="bookingDetails"></div>
+            <button class="btn btn-primary" onclick="closeModal()">حسناً</button>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // State
+        let state = {
+            selectedPackage: null,
+            extraSeats: 0,
+            items: {
+                cake: { qty: 0, price: 20 },
+                chicken: { qty: 0, price: 120 },
+                pepsi: { qty: 0, price: 25 },
+                fanta: { qty: 0, price: 25 },
+                max: { qty: 0, price: 25 }
+            },
+            selectedDate: null,
+            currentDate: new Date()
+        };
+
+        // Booked dates (stored in localStorage)
+        let bookedDates = JSON.parse(localStorage.getItem('bookedDates') || '[]');
+
+        // Package selection
+        function selectPackage(element) {
+            document.querySelectorAll('.package-card').forEach(card => card.classList.remove('selected'));
+            element.classList.add('selected');
+            state.selectedPackage = {
+                name: element.querySelector('.package-name').textContent,
+                seats: parseInt(element.dataset.seats),
+                price: parseInt(element.dataset.price)
+            };
+            updateSummary();
+            showToast('تم اختيار الباقة بنجاح', 'success');
+        }
+
+        // Extra seats
+        function changeExtraSeats(delta) {
+            const input = document.getElementById('extraSeats');
+            let newVal = parseInt(input.value) + delta;
+            if (newVal < 0) newVal = 0;
+            input.value = newVal;
+            updateExtraSeats();
+        }
+
+        function updateExtraSeats() {
+            const input = document.getElementById('extraSeats');
+            state.extraSeats = parseInt(input.value) || 0;
+            document.getElementById('extraSeatsPrice').textContent = (state.extraSeats * 30).toLocaleString();
+            updateSummary();
+        }
+
+        // Items
+        function changeItemQty(item, delta) {
+            const input = document.getElementById(item + 'Qty');
+            let newVal = parseInt(input.value) + delta;
+            if (newVal < 0) newVal = 0;
+            input.value = newVal;
+            updateItemTotal(item, state.items[item].price);
+        }
+
+        function updateItemTotal(item, price) {
+            const qty = parseInt(document.getElementById(item + 'Qty').value) || 0;
+            state.items[item].qty = qty;
+
+            // Update food total
+            const foodTotal = (state.items.cake.qty * 20) + (state.items.chicken.qty * 120);
+            document.getElementById('foodTotal').textContent = foodTotal.toLocaleString();
+
+            // Update drinks total
+            const drinksTotal = (state.items.pepsi.qty * 25) + (state.items.fanta.qty * 25) + (state.items.max.qty * 25);
+            document.getElementById('drinksTotal').textContent = drinksTotal.toLocaleString();
+
+            updateSummary();
+        }
+
+        // Calendar
+        const monthNames = ['يناير', 'فبراير', 'مارس', 'إبريل', 'مايو', 'يونيو', 
+                           'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+        const dayNames = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+        function renderCalendar() {
+            const year = state.currentDate.getFullYear();
+            const month = state.currentDate.getMonth();
+
+            document.getElementById('currentMonth').textContent = monthNames[month] + ' ' + year;
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const today = new Date();
+
+            let html = '';
+
+            // Day headers
+            dayNames.forEach(day => {
+                html += `<div class="day-header">${day}</div>`;
+            });
+
+            // Empty cells
+            for (let i = 0; i < firstDay; i++) {
+                html += '<div class="day-cell disabled"></div>';
+            }
+
+            // Days
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const isToday = today.getDate() === day && today.getMonth() === month && today.getFullYear() === year;
+                const isBooked = bookedDates.includes(dateStr);
+                const isSelected = state.selectedDate === dateStr;
+                const isPast = new Date(year, month, day) < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+                let classes = 'day-cell';
+                if (isToday) classes += ' today';
+                if (isBooked) classes += ' booked';
+                if (isSelected) classes += ' selected';
+                if (isPast && !isToday) classes += ' disabled';
+
+                const onclick = (isBooked || (isPast && !isToday)) ? '' : `onclick="selectDate('${dateStr}')"`;
+
+                html += `<div class="${classes}" ${onclick}>
+                    ${day}
+                    ${isBooked ? '<div class="booking-indicator"></div>' : ''}
+                </div>`;
+            }
+
+            document.getElementById('calendarGrid').innerHTML = html;
+        }
+
+        function changeMonth(delta) {
+            state.currentDate.setMonth(state.currentDate.getMonth() + delta);
+            renderCalendar();
+        }
+
+        function selectDate(dateStr) {
+            state.selectedDate = dateStr;
+            renderCalendar();
+            updateSummary();
+            showToast('تم اختيار التاريخ بنجاح', 'success');
+        }
+
+        // Summary
+        function updateSummary() {
+            // Package
+            document.getElementById('summaryPackage').textContent = state.selectedPackage 
+                ? `${state.selectedPackage.name} (${state.selectedPackage.price.toLocaleString()}$)` 
+                : 'لم يتم الاختيار';
+
+            // Extra seats
+            document.getElementById('summaryExtraSeats').textContent = state.extraSeats;
+
+            // Food
+            const foodTotal = (state.items.cake.qty * 20) + (state.items.chicken.qty * 120);
+            document.getElementById('summaryFood').textContent = foodTotal.toLocaleString();
+
+            // Drinks
+            const drinksTotal = (state.items.pepsi.qty * 25) + (state.items.fanta.qty * 25) + (state.items.max.qty * 25);
+            document.getElementById('summaryDrinks').textContent = drinksTotal.toLocaleString();
+
+            // Date
+            document.getElementById('summaryDate').textContent = state.selectedDate 
+                ? formatDate(state.selectedDate) 
+                : 'لم يتم الاختيار';
+
+            // Total
+            let total = 0;
+            if (state.selectedPackage) total += state.selectedPackage.price;
+            total += state.extraSeats * 30;
+            total += foodTotal;
+            total += drinksTotal;
+            document.getElementById('summaryTotal').textContent = total.toLocaleString();
+        }
+
+        function formatDate(dateStr) {
+            const [year, month, day] = dateStr.split('-');
+            return `${day} ${monthNames[parseInt(month) - 1]} ${year}`;
+        }
+
+        // Booking
+        function confirmBooking() {
+            if (!state.selectedPackage) {
+                showToast('الرجاء اختيار باقة أولاً', 'error');
+                return;
+            }
+            if (!state.selectedDate) {
+                showToast('الرجاء اختيار تاريخ الحجز', 'error');
+                return;
+            }
+
+            // Add to booked dates
+            if (!bookedDates.includes(state.selectedDate)) {
+                bookedDates.push(state.selectedDate);
+                localStorage.setItem('bookedDates', JSON.stringify(bookedDates));
+            }
+
+            // Show success modal
+            const total = document.getElementById('summaryTotal').textContent;
+            document.getElementById('modalIcon').textContent = '✓';
+            document.getElementById('modalTitle').textContent = 'تم الحجز بنجاح!';
+            document.getElementById('modalMessage').textContent = 'تم حفظ حجزك في قاعدة البيانات وسيتم التواصل معك قريباً';
+
+            const detailsHtml = `
+                <h3>تفاصيل الحجز</h3>
+                <div class="booking-detail-row">
+                    <span>الباقة</span>
+                    <span>${state.selectedPackage.name}</span>
+                </div>
+                <div class="booking-detail-row">
+                    <span>عدد المقاعد</span>
+                    <span>${state.selectedPackage.seats + state.extraSeats} مقعد</span>
+                </div>
+                <div class="booking-detail-row">
+                    <span>التاريخ</span>
+                    <span>${formatDate(state.selectedDate)}</span>
+                </div>
+                <div class="booking-detail-row">
+                    <span>الإجمالي</span>
+                    <span>${total} $</span>
+                </div>
+            `;
+            document.getElementById('bookingDetails').innerHTML = detailsHtml;
+
+            document.getElementById('modal').classList.add('active');
+            renderCalendar();
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        function resetForm() {
+            state = {
+                selectedPackage: null,
+                extraSeats: 0,
+                items: {
+                    cake: { qty: 0, price: 20 },
+                    chicken: { qty: 0, price: 120 },
+                    pepsi: { qty: 0, price: 25 },
+                    fanta: { qty: 0, price: 25 },
+                    max: { qty: 0, price: 25 }
+                },
+                selectedDate: null,
+                currentDate: new Date()
+            };
+
+            document.querySelectorAll('.package-card').forEach(card => card.classList.remove('selected'));
+            document.getElementById('extraSeats').value = 0;
+            document.getElementById('extraSeatsPrice').textContent = '0';
+            document.getElementById('cakeQty').value = 0;
+            document.getElementById('chickenQty').value = 0;
+            document.getElementById('pepsiQty').value = 0;
+            document.getElementById('fantaQty').value = 0;
+            document.getElementById('maxQty').value = 0;
+            document.getElementById('foodTotal').textContent = '0';
+            document.getElementById('drinksTotal').textContent = '0';
+
+            renderCalendar();
+            updateSummary();
+            showToast('تم إعادة تعيين النموذج', 'success');
+        }
+
+        // Toast
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast show ' + type;
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Initialize
+        renderCalendar();
+        updateSummary();
+    </script>
+</body>
+</html>
